@@ -1,9 +1,9 @@
 # STREET REIGN
 
-A mobile-first, browser-based open-world action game prototype.
+A mobile-first 3D open-world city action game prototype, built for modern browsers with Three.js.
 
 ## Play locally
-Open `index.html` in a modern browser, or serve this folder with any static web server.
+Serve this folder with any static web server and open `index.html`. The 3D engine loads Three.js as an ES module from jsDelivr, so an internet connection is required on first load.
 
 ## Controls
 - **WASD / Arrow keys:** move
@@ -12,30 +12,22 @@ Open `index.html` in a modern browser, or serve this folder with any static web 
 - **Touch:** left virtual stick, ACTION and RUN buttons
 - **Pause:** top-right button
 
-## Current prototype
-- Large generated city grid with roads and building blocks
-- Walkable player character and three drivable vehicles
-- Three location-based jobs with cash rewards
-- Mobile touch controls, minimap, HUD and pause screen
-- Original SVG logo and art assets
+## 3D prototype
+- Third-person 3D camera and explorable city grid
+- Procedurally built 3D buildings, streets, sidewalks, streetlights and trees
+- 3D player character and three drivable cars
+- Floating job markers and cash rewards
+- Mobile touch controls and keyboard support
+- Responsive HUD and pause screen
+
+## Project structure
+- `index.html` — game page and HUD
+- `style.css` — responsive interface and touch controls
+- `game3d.js` — Three.js 3D game engine
+- `game.js` — previous 2D prototype, retained as a reference
+- `assets/` — original SVG identity and art assets
 
 ## Publish on the web
 This is a static HTML/CSS/JavaScript project. It can be hosted on GitHub Pages or any static hosting provider. No backend is required for this prototype.
 
 For GitHub Pages: open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
-
-## Project structure
-- `index.html` — game page and HUD
-- `style.css` — responsive interface
-- `game.js` — world, movement, vehicles, jobs and rendering
-- `assets/` — original SVG artwork
-
-## Roadmap
-- Sprite-based pedestrians and traffic AI
-- More districts, interiors and shops
-- Mission dialogue and story progression
-- Save slots and settings
-- Audio, weather and day/night cycle
-- APK packaging after the web version is stable
-
-STREET REIGN is an original project and is not affiliated with or using assets from Grand Theft Auto.

@@ -31,3 +31,8 @@ Serve this folder with any static web server and open `index.html`. The 3D engin
 This is a static HTML/CSS/JavaScript project. It can be hosted on GitHub Pages or any static hosting provider. No backend is required for this prototype.
 
 For GitHub Pages: open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+
+
+## Native Godot version
+
+The project is moving to **Godot 4** for the native 3D game. The starter project is in [`godot/`](https://github.com/SergioOficial/The-Grif/tree/main/godot): open `godot/project.godot` with Godot 4.3+. It includes a blockout city, a Roblox-inspired avatar creator, third-person controls, solo mode and an early LAN host/join prototype. The browser build remains in the repository as a legacy prototype and reference.

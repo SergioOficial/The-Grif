@@ -228,7 +228,11 @@ func request_join(data: Dictionary) -> void:
 	if not multiplayer.is_server():
 		return
 	var sender := multiplayer.get_remote_sender_id()
+	# Send the existing lobby to the newcomer first.
+	for existing_id in avatars.keys():
+		rpc_id(sender, "spawn_player", int(existing_id), avatars[existing_id])
 	avatars[sender] = data
+	# Then announce the newcomer to everyone, including the host.
 	spawn_player.rpc(sender, data)
 
 @rpc("authority", "call_local", "reliable")

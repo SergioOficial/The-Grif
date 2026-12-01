@@ -11,6 +11,7 @@ var quest_text:Label
 var joystick_knob:Panel
 
 func _ready() -> void:
+    add_to_group("game_hud")
     root=Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.mouse_filter=Control.MOUSE_FILTER_IGNORE

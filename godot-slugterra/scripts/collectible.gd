@@ -1,6 +1,5 @@
 extends Area3D
 
-var kind: String = "Cristal"
 var taken := false
 
 func _ready() -> void:
@@ -23,9 +22,8 @@ func _ready() -> void:
     body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body:Node3D) -> void:
-    if taken or not body is CharacterBody3D: return
+    if taken or not body is CharacterBody3D:
+        return
     taken=true
-    GameData.add_item(kind,1)
-    if GameData.story_stage==2 and GameData.inventory.get("Cristal",0)>=3:
-        GameData.complete_quest()
+    GameData.collect_crystal()
     queue_free()

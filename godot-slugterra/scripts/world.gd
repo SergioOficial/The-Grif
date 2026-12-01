@@ -5,17 +5,19 @@ const HUD := preload("res://scripts/hud.gd")
 const SLUG := preload("res://scripts/slug.gd")
 
 func _ready() -> void:
+    randomize()
     _environment()
     _floor_and_cave()
     _forest()
     _spawn_collectibles()
     _spawn_slugs()
-    var player := CharacterBody3D.new()
+    _spawn_river_trigger()
+    var player:=CharacterBody3D.new()
     player.set_script(PLAYER)
     player.name="Explorer"
     player.position=Vector3(0,1,7)
     add_child(player)
-    var hud := CanvasLayer.new()
+    var hud:=CanvasLayer.new()
     hud.set_script(HUD)
     hud.player=player
     add_child(hud)
@@ -38,7 +40,7 @@ func _environment() -> void:
     light.light_energy=0.35
     add_child(light)
 
-func _mat(color: Color, glow := false) -> StandardMaterial3D:
+func _mat(color:Color,glow:=false)->StandardMaterial3D:
     var m:=StandardMaterial3D.new()
     m.albedo_color=color
     m.roughness=0.85
@@ -48,23 +50,23 @@ func _mat(color: Color, glow := false) -> StandardMaterial3D:
         m.emission_energy_multiplier=1.5
     return m
 
-func _static_box(pos:Vector3,size:Vector3,color:Color) -> void:
+func _static_box(pos:Vector3,size:Vector3,color:Color)->void:
     var body:=StaticBody3D.new()
     body.position=pos
     var mesh:=MeshInstance3D.new()
-    var shape_mesh:=BoxMesh.new()
-    shape_mesh.size=size
-    mesh.mesh=shape_mesh
+    var bm:=BoxMesh.new()
+    bm.size=size
+    mesh.mesh=bm
     mesh.material_override=_mat(color)
     body.add_child(mesh)
     var col:=CollisionShape3D.new()
-    var shape:=BoxShape3D.new()
-    shape.size=size
-    col.shape=shape
+    var bs:=BoxShape3D.new()
+    bs.size=size
+    col.shape=bs
     body.add_child(col)
     add_child(body)
 
-func _floor_and_cave() -> void:
+func _floor_and_cave()->void:
     _static_box(Vector3(0,-0.5,0),Vector3(100,1,100),Color("#304B3B"))
     _static_box(Vector3(0,22,0),Vector3(100,1,100),Color("#1B292B"))
     _static_box(Vector3(-50,10,0),Vector3(1,20,100),Color("#263D3B"))
@@ -72,7 +74,7 @@ func _floor_and_cave() -> void:
     _static_box(Vector3(0,10,-50),Vector3(100,20,1),Color("#263D3B"))
     _static_box(Vector3(0,10,50),Vector3(100,20,1),Color("#263D3B"))
 
-func _forest() -> void:
+func _forest()->void:
     for i in range(58):
         var x:=randf_range(-44,44)
         var z:=randf_range(-44,44)
@@ -112,7 +114,6 @@ func _forest() -> void:
         lamp.light_energy=0.45
         lamp.omni_range=4
         add_child(lamp)
-    # Blue underground river
     var river:=MeshInstance3D.new()
     var rm:=BoxMesh.new()
     rm.size=Vector3(7,0.12,65)
@@ -121,18 +122,23 @@ func _forest() -> void:
     river.material_override=_mat(Color("#087C9C"),true)
     add_child(river)
 
-func _spawn_collectibles() -> void:
+func _spawn_collectibles()->void:
     for i in range(12):
         var item:=Area3D.new()
         item.set_script(load("res://scripts/collectible.gd"))
-        item.kind="Cristal"
         item.position=Vector3(randf_range(-38,38),0.8,randf_range(-38,38))
         add_child(item)
 
-func _spawn_slugs() -> void:
+func _spawn_slugs()->void:
     for i in range(8):
         var slug:=Node3D.new()
         slug.set_script(SLUG)
         slug.slug_kind=["Fuego","Agua","Energía"].pick_random()
         slug.position=Vector3(randf_range(-35,35),0.35,randf_range(-35,35))
         add_child(slug)
+
+func _spawn_river_trigger()->void:
+    var trigger:=Area3D.new()
+    trigger.set_script(load("res://scripts/river_trigger.gd"))
+    trigger.position=Vector3(28,1,0)
+    add_child(trigger)

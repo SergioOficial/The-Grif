@@ -14,7 +14,7 @@ var camera_pivot:Node3D
 var hands:Node3D
 var shoot_cooldown:=0.0
 
-func _ready() -> void:
+func _ready()->void:
     var capsule:=CapsuleShape3D.new()
     capsule.radius=0.38
     capsule.height=1.8
@@ -36,14 +36,14 @@ func _ready() -> void:
     if not OS.has_feature("mobile"):
         Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
-func _build_hands() -> void:
-    var arm_mat:=_material(GameData.outfit.shirt)
-    var skin_mat:=_material(GameData.outfit.skin)
+func _build_hands()->void:
+    var sleeve:=_material(GameData.outfit.shirt)
+    var skin:=_material(GameData.outfit.skin)
     for side in [-1,1]:
-        _box(hands,Vector3(0.16,0.36,0.17),Vector3(side*0.30,-0.04,0),arm_mat)
-        _box(hands,Vector3(0.18,0.17,0.18),Vector3(side*0.30,-0.27,-0.04),skin_mat)
+        _box(hands,Vector3(0.16,0.36,0.17),Vector3(side*0.30,-0.04,0),sleeve)
+        _box(hands,Vector3(0.18,0.17,0.18),Vector3(side*0.30,-0.27,-0.04),skin)
 
-func _box(parent:Node3D,size:Vector3,pos:Vector3,mat:Material) -> void:
+func _box(parent:Node3D,size:Vector3,pos:Vector3,mat:Material)->void:
     var mi:=MeshInstance3D.new()
     var mesh:=BoxMesh.new()
     mesh.size=size
@@ -52,23 +52,23 @@ func _box(parent:Node3D,size:Vector3,pos:Vector3,mat:Material) -> void:
     mi.material_override=mat
     parent.add_child(mi)
 
-func _material(hex:String) -> StandardMaterial3D:
+func _material(hex:String)->StandardMaterial3D:
     var m:=StandardMaterial3D.new()
     m.albedo_color=Color(hex)
     return m
 
-func set_move(value:Vector2) -> void:
+func set_move(value:Vector2)->void:
     move_input=value.limit_length(1.0)
 
-func add_look(relative:Vector2) -> void:
+func add_look(relative:Vector2)->void:
     camera_pivot.rotation.y-=relative.x*look_sensitivity
     camera_pitch=clampf(camera_pitch-relative.y*look_sensitivity,deg_to_rad(-83),deg_to_rad(83))
     camera_pivot.rotation.x=camera_pitch
 
-func jump() -> void:
+func jump()->void:
     if is_on_floor(): velocity.y=JUMP_VELOCITY
 
-func fire_slug() -> void:
+func fire_slug()->void:
     if shoot_cooldown>0: return
     if not GameData.consume_item(GameData.equipped_slug,1): return
     shoot_cooldown=0.45
@@ -78,20 +78,21 @@ func fire_slug() -> void:
     projectile.direction=-camera.global_transform.basis.z
     get_tree().current_scene.add_child(projectile)
 
-func interact() -> void:
-    var space:=get_world_3d().direct_space_state
+func interact()->void:
+    var state:=get_world_3d().direct_space_state
     var from:=camera.global_position
     var to:=from-camera.global_transform.basis.z*4.5
     var query:=PhysicsRayQueryParameters3D.create(from,to)
     query.exclude=[get_rid()]
-    var hit:=space.intersect_ray(query)
+    query.collide_with_areas=true
+    var hit:=state.intersect_ray(query)
     if hit.is_empty(): return
     var target:Node=hit.collider
     while target and not target.has_method("interact"):
         target=target.get_parent()
     if target: target.interact(self)
 
-func _unhandled_input(event:InputEvent) -> void:
+func _unhandled_input(event:InputEvent)->void:
     if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
         add_look(event.relative)
     if event is InputEventScreenTouch:
@@ -104,12 +105,12 @@ func _unhandled_input(event:InputEvent) -> void:
     if event.is_action_pressed("ui_cancel"):
         Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 
-func _physics_process(delta:float) -> void:
+func _physics_process(delta:float)->void:
     shoot_cooldown=maxf(0,shoot_cooldown-delta)
     if not is_on_floor(): velocity.y-=GRAVITY*delta
     elif Input.is_action_just_pressed("jump"): jump()
-    var keyboard:=Input.get_vector("move_left","move_right","move_forward","move_back")
-    var input_dir:=move_input if move_input.length()>0.05 else keyboard
+    var keys:=Input.get_vector("move_left","move_right","move_forward","move_back")
+    var input_dir:=move_input if move_input.length()>0.05 else keys
     var forward:Vector3=-camera_pivot.global_transform.basis.z
     var right:Vector3=camera_pivot.global_transform.basis.x
     var direction:Vector3=(right*input_dir.x+forward*(-input_dir.y)).normalized()
@@ -118,6 +119,8 @@ func _physics_process(delta:float) -> void:
     velocity.z=direction.z*speed if direction.length()>0.05 else move_toward(velocity.z,0,speed*5*delta)
     if Input.is_action_just_pressed("interact"): interact()
     if Input.is_action_just_pressed("fire"): fire_slug()
+    if Input.is_action_just_pressed("inventory"):
+        get_tree().call_group("game_hud","toggle_inventory")
     move_and_slide()
     if direction.length()>0.05:
         bob+=delta*10

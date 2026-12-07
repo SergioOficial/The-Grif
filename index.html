@@ -1,47 +1,17 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101820">
-  <meta name="description" content="Street Reign — simulador urbano 3D de conducción y estacionamiento.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Street Reign — Urban Driving</title>
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820"><meta name="description" content="Street Reign: conducción 3D urbana para Android.">
+<title>Street Reign</title><link rel="stylesheet" href="./style.css">
 </head>
-<body>
-  <main id="game">
-    <div id="loading"><div class="loader-mark">SR</div><strong>STREET REIGN</strong><span>Preparando la ciudad...</span></div>
-    <div id="topbar">
-      <div class="brand"><b>STREET</b><span>REIGN</span></div>
-      <div class="district">DOWNTOWN <i>•</i> DISTRITO 01</div>
-      <div class="top-actions"><a id="install-btn" class="install-btn" href="https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk">⬇ DESCARGAR APK</a><div class="clock">FREE ROAM</div></div>
-    </div>
-    <section id="welcome" aria-label="Street Reign">
-      <div class="welcome-panel">
-        <div class="eyebrow">URBAN DRIVING EXPERIENCE</div>
-        <h1>STREET <span>REIGN</span></h1>
-        <p>Conduce. Explora. Domina la ciudad.</p>
-        <div class="welcome-actions">
-          <button id="play-btn" type="button">JUGAR AHORA</button>
-          <a id="welcome-install-btn" class="secondary-btn" href="https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk">⬇ DESCARGAR APK ANDROID</a>
-        </div>
-        <small id="install-help">Descarga el APK e instálalo en Android. La versión web también está disponible para jugar desde el navegador.</small>
-      </div>
-    </section>
-    <div id="crosshair"></div>
-    <div id="help"><b>WASD</b> Mover <b>SHIFT</b> Correr <b>ESPACIO</b> Saltar <b>RATÓN</b> Mirar</div>
-    <div id="mobile-controls">
-      <div id="stick-zone"><div id="stick"><span></span></div></div>
-      <button id="run-btn">RUN</button>
-      <button id="jump-btn">↑</button>
-      <div id="look-hint">DESLIZA PARA MIRAR</div>
-    </div>
-    <div id="toast">Explora la ciudad</div>
-  </main>
-  <script type="module" src="./game.js"></script>
-</body>
-</html>
+<body><main id="game">
+<div id="loading"><div class="loader-mark">SR</div><strong>STREET REIGN</strong><span>Cargando vehículos y ciudad...</span></div>
+<header id="topbar"><div class="brand"><b>STREET</b><span>REIGN</span></div><div class="district">DOWNTOWN · DISTRITO 01</div><div class="speedbox"><strong id="speed">000</strong><small>KM/H</small></div></header>
+<section id="garage"><span>VEHÍCULO</span><div class="car-options"><button data-car="0" class="active">SEDÁN</button><button data-car="1">SUV</button><button data-car="2">DEPORTIVO</button></div><b id="car-name">SEDÁN</b></section>
+<div id="mission">OBJETIVO: APARCA EN LA ZONA VERDE</div>
+<section id="driving-controls" aria-label="Controles de conducción">
+<div class="steering"><button id="left" aria-label="Girar izquierda">◀</button><button id="right" aria-label="Girar derecha">▶</button></div>
+<div class="pedals"><button id="handbrake">FRENO<br>MANO</button><button id="brake">FRENAR</button><button id="gas">ACELERAR</button></div>
+</section>
+</main><script type="module" src="./game.js"></script></body></html>

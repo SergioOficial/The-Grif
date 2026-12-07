@@ -1,8 +1,9 @@
 extends Node3D
 
+# Compact city footprint and capped detail keep the first build usable on phones.
 const BLOCK := 46.0
 const ROAD := 14.0
-const GRID := 7
+const GRID := 5
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -57,24 +58,24 @@ func _build_block(gx: int, gz: int) -> void:
 	var centre := Vector3(-extent * 0.5 + gx * BLOCK + BLOCK * 0.5, 0, -extent * 0.5 + gz * BLOCK + BLOCK * 0.5)
 	var inner := BLOCK - ROAD
 	_box(self, centre + Vector3(0, 0.13, 0), Vector3(inner, 0.24, inner), Color(0.34, 0.34, 0.33))
-	# Reserve one full block for the central neighbourhood park.
-	if gx == 3 and gz == 1:
+	if gx == 2 and gz == 1:
 		return
 	for bx in range(2):
 		for bz in range(2):
-			if rng.randf() < 0.13:
+			if rng.randf() < 0.18:
 				_build_tree(centre + Vector3((bx - 0.5) * 13.0, 0.25, (bz - 0.5) * 13.0))
 				continue
 			var h := rng.randf_range(9.0, 25.0)
-			var downtown := 1.0 - Vector2(gx - 3, gz - 3).length() / 5.0
-			h += maxf(0, downtown) * rng.randf_range(10.0, 42.0)
+			var downtown := 1.0 - Vector2(gx - 2, gz - 2).length() / 4.0
+			h += maxf(0, downtown) * rng.randf_range(10.0, 32.0)
 			var w := rng.randf_range(10.0, 14.0)
 			var d := rng.randf_range(10.0, 14.0)
 			var p := centre + Vector3((bx - 0.5) * 15.0, 0.25 + h * 0.5, (bz - 0.5) * 15.0)
 			var facades := [Color(0.52,0.49,0.43), Color(0.36,0.40,0.44), Color(0.58,0.52,0.43), Color(0.31,0.34,0.38), Color(0.66,0.62,0.54)]
 			_box(self, p, Vector3(w, h, d), facades[rng.randi_range(0,4)], true)
 			var glass := Color(0.07, 0.15, 0.22)
-			for floor_index in range(1, int(h / 3.2)):
+			# A few rows of windows, rather than thousands of individual details.
+			for floor_index in range(1, mini(4, int(h / 3.2))):
 				for window_index in range(2):
 					_box(self, p + Vector3(-w * 0.25 + window_index * w * 0.5, -h * 0.5 + floor_index * 3.2, -d * 0.501), Vector3(1.8, 1.45, 0.05), glass)
 					_box(self, p + Vector3(w * 0.501, -h * 0.5 + floor_index * 3.2, -d * 0.25 + window_index * d * 0.5), Vector3(0.05, 1.45, 1.8), glass)
@@ -106,7 +107,7 @@ func _build_street_lights() -> void:
 			_box(self, p + Vector3(0.65, 4.3, 0), Vector3(1.35, 0.12, 0.24), Color(0.93,0.78,0.48))
 
 func _build_park() -> void:
-	var p := Vector3(0, 0.27, -BLOCK * 2.0)
+	var p := Vector3(0, 0.27, -BLOCK)
 	_box(self, p, Vector3(28, 0.18, 28), Color(0.18,0.34,0.20))
 	for i in range(8):
 		_build_tree(p + Vector3(rng.randf_range(-11,11), 0.2, rng.randf_range(-11,11)))

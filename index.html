@@ -4,14 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="theme-color" content="#101820">
-  <meta name="description" content="Street Reign — sandbox urbano 3D de mundo abierto.">
-  <title>Street Reign — Open City</title>
+  <meta name="description" content="Street Reign — simulador urbano 3D de conducción y estacionamiento.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Street Reign — Urban Driving</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main id="game">
-    <div id="loading"><div class="loader-mark">SR</div><strong>STREET REIGN</strong><span>Construyendo la ciudad...</span></div>
-    <div id="topbar"><div class="brand"><b>STREET</b><span>REIGN</span></div><div class="district">DOWNTOWN <i>•</i> DISTRITO 01</div><div class="clock">FREE ROAM</div></div>
+    <div id="loading"><div class="loader-mark">SR</div><strong>STREET REIGN</strong><span>Preparando la ciudad...</span></div>
+    <div id="topbar">
+      <div class="brand"><b>STREET</b><span>REIGN</span></div>
+      <div class="district">DOWNTOWN <i>•</i> DISTRITO 01</div>
+      <div class="top-actions"><button id="install-btn" class="install-btn" type="button">⬇ INSTALAR</button><div class="clock">FREE ROAM</div></div>
+    </div>
+    <section id="welcome" aria-label="Street Reign">
+      <div class="welcome-panel">
+        <div class="eyebrow">URBAN DRIVING EXPERIENCE</div>
+        <h1>STREET <span>REIGN</span></h1>
+        <p>Conduce. Explora. Domina la ciudad.</p>
+        <div class="welcome-actions">
+          <button id="play-btn" type="button">JUGAR AHORA</button>
+          <button id="welcome-install-btn" class="secondary-btn" type="button">INSTALAR JUEGO</button>
+        </div>
+        <small id="install-help">Instálalo en tu dispositivo para abrirlo como una aplicación.</small>
+      </div>
+    </section>
     <div id="crosshair"></div>
     <div id="help"><b>WASD</b> Mover <b>SHIFT</b> Correr <b>ESPACIO</b> Saltar <b>RATÓN</b> Mirar</div>
     <div id="mobile-controls">
@@ -23,5 +43,6 @@
     <div id="toast">Explora la ciudad</div>
   </main>
   <script type="module" src="./game.js"></script>
+  <script src="./pwa.js" defer></script>
 </body>
 </html>

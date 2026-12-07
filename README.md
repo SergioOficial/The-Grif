@@ -2,11 +2,11 @@
 
 # STREET REIGN
 
-### OPEN-WORLD 3D CITY SANDBOX
+### OPEN-WORLD 3D DRIVING & PARKING
 
-**Un mundo urbano para explorar. Construido para navegador con Three.js.**
+**Conduce, aparca y explora una ciudad abierta.**
 
-[▶ JUGAR STREET REIGN](https://sergiooficial.github.io/The-Grif/)
+[▶ JUGAR STREET REIGN](https://sergiooficial.github.io/The-Grif/) · [⬇ INSTALAR EN ANDROID / PC](https://sergiooficial.github.io/The-Grif/)
 
 </div>
 
@@ -14,43 +14,44 @@
 
 ## El proyecto
 
-Street Reign es un sandbox urbano 3D en tercera persona. El proyecto se ejecuta directamente en el navegador: **HTML, CSS, JavaScript y Three.js**. No utiliza Godot ni requiere instalar un motor.
+Street Reign está evolucionando hacia un simulador urbano 3D inspirado en juegos de conducción y estacionamiento de mundo abierto. Está construido para navegador con **HTML, CSS, JavaScript y Three.js**. No utiliza Godot.
 
-### Lo que ya incluye
-- Ciudad 3D procedural con cuadrícula de calles y manzanas.
-- Edificios de diferentes alturas y fachadas con ventanas.
-- Calles, marcas viales, aceras, farolas y parque central.
-- Personaje humano 3D provisional.
-- Cámara en tercera persona y movimiento con animación básica.
-- Correr, saltar y controles táctiles para móviles.
-- Renderizado WebGL con ajustes orientados a dispositivos modestos.
+## Base actual
+- Ciudad 3D procedural con calles, manzanas, edificios, parque y farolas.
+- Personaje humano 3D provisional y cámara en tercera persona.
+- Movimiento, correr, saltar y controles táctiles.
+- Interfaz inicial con botón de jugar e instalación PWA.
+- Manifiesto y service worker para instalación y caché de la estructura web.
 
-## Cómo jugar
-Abre [Street Reign](https://sergiooficial.github.io/The-Grif/) desde un navegador compatible con WebGL.
+## Instalar
+1. Abre [Street Reign](https://sergiooficial.github.io/The-Grif/) desde Chrome o Edge.
+2. Pulsa **INSTALAR JUEGO** si aparece el botón, o utiliza el menú del navegador y selecciona «Instalar aplicación».
+3. En iPhone/iPad, abre la página en Safari, toca Compartir y selecciona «Añadir a pantalla de inicio».
 
+La instalación PWA crea un acceso como aplicación web; **no es un APK nativo**. Para que el botón de instalación aparezca, el sitio debe estar publicado mediante HTTPS y cumplir los requisitos del navegador. El primer arranque necesita conexión para descargar Three.js desde jsDelivr.
+
+## Dirección de desarrollo: estilo Car Parking
+- Coches 3D conducibles con dirección, acelerador, freno y marcha atrás.
+- Volante táctil, botones de conducción y cambio de cámara.
+- Cámara interior del conductor y cámaras exteriores.
+- Misiones de estacionamiento con plazas, conos, límites y puntuación.
+- Garaje, selección y personalización de vehículos.
+- Ciudad ampliada con tráfico, peatones, gasolineras y zonas comerciales.
+- Personajes 3D personalizables y modo multijugador cuando la base de conducción esté estable.
+
+## Controles actuales
 | Control | Acción |
 |---|---|
-| W A S D / Flechas | Mover |
+| W A S D / Flechas | Mover personaje |
 | Shift | Correr |
 | Espacio | Saltar |
-| Ratón | Mirar alrededor |
-| Móvil | Joystick izquierdo y deslizar a la derecha |
+| Ratón | Mirar |
+| Móvil | Joystick y deslizar para mirar |
 
-## Ejecutar localmente
-Abre el repositorio con un servidor estático local. Three.js se carga como módulo desde jsDelivr, por lo que se necesita conexión a Internet para descargar la biblioteca.
+Los controles de conducción se incorporarán en la siguiente etapa; todavía no hay vehículos conducibles ni misiones de aparcamiento implementadas.
 
-## Tecnología
-- Three.js 0.160.0
-- JavaScript ES Modules
-- HTML5 / CSS3
-- WebGL
-
-## Próximas etapas
-- Modelos de ciudad detallados y barrios con identidad propia.
-- Vehículos conducibles y tráfico.
-- Creador de personajes 3D con ropa y accesorios.
-- Interiores, comercios y misiones.
-- Guardado de progreso y multijugador online/LAN.
-
-## Créditos
-Street Reign es un proyecto independiente. La ciudad y el personaje de esta primera versión se generan mediante geometría procedural. Three.js se distribuye bajo licencia MIT: https://github.com/mrdoob/three.js
+## Tecnología y licencias
+- Three.js 0.160.0 — MIT: https://github.com/mrdoob/three.js
+- HTML5, CSS3, JavaScript ES Modules.
+- Los elementos 3D actuales se generan proceduralmente.
+- Consulta [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md) para los créditos de terceros.

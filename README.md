@@ -6,7 +6,7 @@
 
 **Conduce, aparca y explora una ciudad abierta.**
 
-[▶ JUGAR STREET REIGN](https://sergiooficial.github.io/The-Grif/) · [⬇ INSTALAR EN ANDROID / PC](https://sergiooficial.github.io/The-Grif/)
+[▶ JUGAR STREET REIGN](https://sergiooficial.github.io/The-Grif/) · [⬇ DESCARGAR / INSTALAR](https://sergiooficial.github.io/The-Grif/)
 
 </div>
 
@@ -20,15 +20,16 @@ Street Reign está evolucionando hacia un simulador urbano 3D inspirado en juego
 - Ciudad 3D procedural con calles, manzanas, edificios, parque y farolas.
 - Personaje humano 3D provisional y cámara en tercera persona.
 - Movimiento, correr, saltar y controles táctiles.
-- Interfaz inicial con botón de jugar e instalación PWA.
+- Botones destacados **DESCARGAR** y **DESCARGAR JUEGO** para instalar la aplicación web.
 - Manifiesto y service worker para instalación y caché de la estructura web.
 
-## Instalar
+## Descargar e instalar
 1. Abre [Street Reign](https://sergiooficial.github.io/The-Grif/) desde Chrome o Edge.
-2. Pulsa **INSTALAR JUEGO** si aparece el botón, o utiliza el menú del navegador y selecciona «Instalar aplicación».
-3. En iPhone/iPad, abre la página en Safari, toca Compartir y selecciona «Añadir a pantalla de inicio».
+2. Pulsa **⬇ DESCARGAR JUEGO** o el botón **⬇ DESCARGAR** de la barra superior.
+3. Si el navegador no muestra el aviso, abre su menú y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».
+4. En iPhone/iPad, abre la página en Safari, toca Compartir y selecciona «Añadir a pantalla de inicio».
 
-La instalación PWA crea un acceso como aplicación web; **no es un APK nativo**. Para que el botón de instalación aparezca, el sitio debe estar publicado mediante HTTPS y cumplir los requisitos del navegador. El primer arranque necesita conexión para descargar Three.js desde jsDelivr.
+**Importante:** por ahora esta descarga instala Street Reign como aplicación web (PWA); todavía no existe un APK nativo publicado para Android. La instalación PWA requiere que el sitio esté publicado mediante HTTPS y cumpla los requisitos del navegador. El primer arranque necesita conexión para descargar Three.js desde jsDelivr.
 
 ## Dirección de desarrollo: estilo Car Parking
 - Coches 3D conducibles con dirección, acelerador, freno y marcha atrás.

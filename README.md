@@ -22,7 +22,13 @@ Los coches, edificios, cruces, carreteras, árboles y vegetación se cargan desd
 
 ## Descargar para Android
 
-La compilación automática publica la APK en [Releases](https://github.com/SergioOficial/The-Grif/releases/tag/android-latest).
+<p align="center">
+  <a href="https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk">
+    <img src="https://img.shields.io/badge/DESCARGAR-APK%20ANDROID-e5a642?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Street Reign para Android">
+  </a>
+</p>
+
+[Descarga directa de Street Reign (APK)](https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk) · [Ver todas las versiones](https://github.com/SergioOficial/The-Grif/releases/tag/android-latest)
 
 ## Licencias y créditos
 

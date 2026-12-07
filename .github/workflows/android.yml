@@ -30,6 +30,8 @@ jobs:
           curl -fL --retry 3 https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js -o "$WEB/vendor/three.module.js"
           curl -fL --retry 3 https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js -o "$WEB/vendor/GLTFLoader.js"
           curl -fL --retry 3 https://raw.githubusercontent.com/mrdoob/three.js/r160/LICENSE -o "$WEB/vendor/THREE-LICENSE.txt"
+          curl -fL --retry 3 "https://images.unsplash.com/photo-1658140917225-bd53664c13f6?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=75&w=1600" -o "$WEB/cover.jpg"
+          test -s "$WEB/cover.jpg"
           fetch_model(){ curl --fail --location --retry 3 "$BASE/$1" -o "$WEB/assets/models/$2"; test -s "$WEB/assets/models/$2"; }
           fetch_model car-kit/sedan.glb cars/sedan.glb
           fetch_model car-kit/suv.glb cars/suv.glb
@@ -52,7 +54,7 @@ jobs:
           License: CC0 1.0 Universal (public domain).
           Source: https://github.com/Hidencod/tge-assets
           Original asset pages: https://kenney.nl/assets
-          Three.js and GLTFLoader are MIT licensed; see vendor/THREE-LICENSE.txt.
+          Three.js and GLTFLoader are MIT licensed; see vendor/THREE-LICENSE.txt.\n          Cover photo: Stephan Louis / Unsplash, https://unsplash.com/photos/a-sports-car-driving-down-a-road-ulI87xZjL9U (Unsplash License).
           EOF
           test -s "$WEB/vendor/GLTFLoader.js"
           test -s "$WEB/assets/models/cars/sedan.glb"

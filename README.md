@@ -1,38 +1,37 @@
-<div align="center">
+# Street Reign
 
-# STREET REIGN
+Juego de conducción 3D para Android, en horizontal y preparado para funcionar sin conexión.
 
-### OPEN-WORLD 3D DRIVING & PARKING
+## Recursos 3D incluidos
 
-**Conduce, explora y aparca en una ciudad 3D desde tu Android.**
+Los coches, edificios, cruces, carreteras, árboles y vegetación se cargan desde modelos GLB reales de Kenney. Sus materiales y texturas están integrados en los propios modelos cuando corresponde; no se construyen vehículos ni edificios con cubos o geometría procedural.
 
-[⬇ DESCARGAR STREET REIGN APK](https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk)
+- Kenney Car Kit: sedán, SUV y deportivo.
+- Kenney City Kit Suburban y Commercial: edificios residenciales y torres.
+- Kenney City Kit Roads: tramos de carretera y cruces.
+- Kenney Nature Kit: suelo, árboles, palmeras y arbustos.
+- Three.js + GLTFLoader, incluidos localmente en la APK.
 
-</div>
+## Controles
 
----
+- Acelerar y frenar.
+- Girar a izquierda y derecha.
+- Freno de mano.
+- Selector de vehículos.
+- Cámara de seguimiento con giro táctil.
 
-## Street Reign
+## Descargar para Android
 
-Street Reign es un juego Android de conducción urbana en tercera persona, creado sin Godot. La versión del juego se ejecuta dentro de una aplicación Android y sus recursos se empaquetan en el APK.
+La compilación automática publica la APK en [Releases](https://github.com/SergioOficial/The-Grif/releases/tag/android-latest).
 
-## Contenido implementado en esta base
-- Ciudad 3D procedural con calles, edificios, parque y farolas.
-- Tres vehículos 3D construidos con geometría del juego: sedán, SUV y deportivo.
-- Conducción con aceleración, frenado, freno de mano, dirección y velocidad.
-- Cámara de seguimiento en tercera persona.
-- Controles táctiles grandes para jugar en horizontal.
-- Objetivo inicial de aparcamiento con zona marcada.
-- Motor Three.js incluido localmente dentro del APK; no se descarga al abrir el juego.
+## Licencias y créditos
 
-## Android
-Descarga el APK desde el enlace superior, instala el archivo y abre Street Reign. La compilación se genera con GitHub Actions. El juego no necesita abrir una página web ni conectarse a Internet para cargar Three.js.
+Los packs 3D de Kenney se distribuyen bajo CC0 1.0. Se conserva la referencia a los packs y al catálogo que los distribuye:
+- [Hidencod/tge-assets](https://github.com/Hidencod/tge-assets)
+- [Kenney – Car Kit](https://kenney.nl/assets/car-kit)
+- [Kenney – City Kits](https://kenney.nl/assets)
+- [Kenney – Nature Kit](https://kenney.nl/assets/nature-kit)
 
-## Tecnologías
-- Android / Kotlin / WebView local
-- HTML, CSS y JavaScript
-- Three.js empaquetado como recurso local
-- GitHub Actions para compilar el APK
+Three.js y GLTFLoader usan licencia MIT; la licencia se incluye dentro de los recursos empaquetados.
 
-## Licencias
-Three.js se distribuye bajo licencia MIT. Se conserva el aviso de licencia del proyecto Three.js junto con la dependencia empaquetada.
+Los modelos se descargan durante la compilación y se empaquetan dentro de la APK. El juego no necesita Internet para cargarlos mientras se juega.

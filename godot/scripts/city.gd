@@ -42,13 +42,11 @@ func _box(parent: Node3D, pos: Vector3, size: Vector3, color: Color, collision :
 func _build_ground() -> void:
 	var extent := GRID * BLOCK
 	_box(self, Vector3(0, -0.55, 0), Vector3(extent + 80, 1, extent + 80), Color(0.16, 0.25, 0.19), true)
-	# One asphalt slab under the whole street grid.
 	_box(self, Vector3(0, -0.03, 0), Vector3(extent, 0.12, extent), Color(0.105, 0.115, 0.13))
 	for i in range(GRID + 1):
 		var line := -extent * 0.5 + i * BLOCK
 		_box(self, Vector3(line, 0.035, 0), Vector3(ROAD, 0.08, extent), Color(0.12, 0.13, 0.14))
 		_box(self, Vector3(0, 0.035, line), Vector3(extent, 0.08, ROAD), Color(0.12, 0.13, 0.14))
-		# Broken white lane marks, split at intersections.
 		for s in range(0, int(extent / 12.0)):
 			var along := -extent * 0.5 + s * 12.0 + 4.0
 			_box(self, Vector3(line, 0.09, along), Vector3(0.16, 0.025, 4.0), Color(0.82, 0.81, 0.72))
@@ -59,6 +57,9 @@ func _build_block(gx: int, gz: int) -> void:
 	var centre := Vector3(-extent * 0.5 + gx * BLOCK + BLOCK * 0.5, 0, -extent * 0.5 + gz * BLOCK + BLOCK * 0.5)
 	var inner := BLOCK - ROAD
 	_box(self, centre + Vector3(0, 0.13, 0), Vector3(inner, 0.24, inner), Color(0.34, 0.34, 0.33))
+	# Reserve one full block for the central neighbourhood park.
+	if gx == 3 and gz == 1:
+		return
 	for bx in range(2):
 		for bz in range(2):
 			if rng.randf() < 0.13:
@@ -70,14 +71,13 @@ func _build_block(gx: int, gz: int) -> void:
 			var w := rng.randf_range(10.0, 14.0)
 			var d := rng.randf_range(10.0, 14.0)
 			var p := centre + Vector3((bx - 0.5) * 15.0, 0.25 + h * 0.5, (bz - 0.5) * 15.0)
-			var facade := [Color(0.52,0.49,0.43), Color(0.36,0.40,0.44), Color(0.58,0.52,0.43), Color(0.31,0.34,0.38), Color(0.66,0.62,0.54)][rng.randi_range(0,4)]
-			_box(self, p, Vector3(w, h, d), facade, true)
-			# Dark vertical window strips on each street-facing facade.
+			var facades := [Color(0.52,0.49,0.43), Color(0.36,0.40,0.44), Color(0.58,0.52,0.43), Color(0.31,0.34,0.38), Color(0.66,0.62,0.54)]
+			_box(self, p, Vector3(w, h, d), facades[rng.randi_range(0,4)], true)
 			var glass := Color(0.07, 0.15, 0.22)
-			for floor in range(1, int(h / 3.2)):
-				for col in range(2):
-					_box(self, p + Vector3(-w * 0.25 + col * w * 0.5, -h * 0.5 + floor * 3.2, -d * 0.501), Vector3(1.8, 1.45, 0.05), glass)
-					_box(self, p + Vector3(w * 0.501, -h * 0.5 + floor * 3.2, -d * 0.25 + col * d * 0.5), Vector3(0.05, 1.45, 1.8), glass)
+			for floor_index in range(1, int(h / 3.2)):
+				for window_index in range(2):
+					_box(self, p + Vector3(-w * 0.25 + window_index * w * 0.5, -h * 0.5 + floor_index * 3.2, -d * 0.501), Vector3(1.8, 1.45, 0.05), glass)
+					_box(self, p + Vector3(w * 0.501, -h * 0.5 + floor_index * 3.2, -d * 0.25 + window_index * d * 0.5), Vector3(0.05, 1.45, 1.8), glass)
 
 func _build_tree(pos: Vector3) -> void:
 	var trunk := MeshInstance3D.new()
@@ -103,7 +103,7 @@ func _build_street_lights() -> void:
 		for z in range(GRID + 1):
 			var p := Vector3(-GRID * BLOCK * 0.5 + x * BLOCK + 6.0, 0, -GRID * BLOCK * 0.5 + z * BLOCK + 6.0)
 			_box(self, p + Vector3(0, 2.2, 0), Vector3(0.16, 4.4, 0.16), Color(0.10,0.11,0.13))
-		_box(self, p + Vector3(0.65, 4.3, 0), Vector3(1.35, 0.12, 0.24), Color(0.93,0.78,0.48))
+			_box(self, p + Vector3(0.65, 4.3, 0), Vector3(1.35, 0.12, 0.24), Color(0.93,0.78,0.48))
 
 func _build_park() -> void:
 	var p := Vector3(0, 0.27, -BLOCK * 2.0)

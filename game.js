@@ -3,6 +3,8 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 
 const root=document.querySelector('#game');
 const loading=document.querySelector('#loading');
+const cover=document.querySelector('#cover');
+const startButton=document.querySelector('#start-game');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9bb4c2);
 scene.fog=new THREE.Fog(0x9bb4c2,150,520);
@@ -146,4 +148,9 @@ const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(car)update(dt);renderer.render(scene,camera)}
 animate();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
-start();
+startButton.addEventListener('click',()=>{
+ startButton.disabled=true;
+ cover.classList.add('hidden');
+ loading.classList.remove('hidden');
+ start();
+});

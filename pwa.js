@@ -1,8 +1,9 @@
 let deferredInstallPrompt=null;
 const installButtons=[document.querySelector('#install-btn'),document.querySelector('#welcome-install-btn')].filter(Boolean);
 const help=document.querySelector('#install-help');
+// Keep the buttons visible even when the browser does not expose a native install prompt.
 function showInstallButtons(show){for(const button of installButtons)button.hidden=!show}
-showInstallButtons(false);
+showInstallButtons(true);
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault();
  deferredInstallPrompt=event;
@@ -18,14 +19,13 @@ async function installGame(){
   deferredInstallPrompt.prompt();
   await deferredInstallPrompt.userChoice;
   deferredInstallPrompt=null;
-  showInstallButtons(false);
   return;
  }
  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
  if(standalone){if(help)help.textContent='Street Reign ya está instalado.';return}
  if(help)help.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
   ?'En Safari: toca Compartir y luego “Añadir a pantalla de inicio”.'
-  :'En el menú del navegador selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”.';
+  :'Si no aparece el aviso automático, abre el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”.';
 }
 installButtons.forEach(button=>button.addEventListener('click',installGame));
 document.querySelector('#play-btn')?.addEventListener('click',()=>{

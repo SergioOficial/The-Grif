@@ -1,41 +1,56 @@
+<div align="center">
+
 # STREET REIGN
 
-<p align="center">
-  <strong>Sandbox urbano 3D de mundo abierto</strong><br>
-  Construido con Godot 4.7
-</p>
+### OPEN-WORLD 3D CITY SANDBOX
 
-Street Reign comienza una nueva etapa como juego 3D de mundo abierto. El prototipo web anterior fue retirado y el proyecto principal ahora está en la carpeta **godot/**.
+**Un mundo urbano para explorar. Construido para navegador con Three.js.**
 
-## Estado del proyecto
-- Ciudad procedural 3D con cuadrícula de calles y manzanas.
-- Zona urbana con edificios de distintas alturas y fachadas.
-- Aceras, señalización vial, farolas, árboles y parque.
+[▶ JUGAR STREET REIGN](https://sergiooficial.github.io/The-Grif/)
+
+</div>
+
+---
+
+## El proyecto
+
+Street Reign es un sandbox urbano 3D en tercera persona. El proyecto se ejecuta directamente en el navegador: **HTML, CSS, JavaScript y Three.js**. No utiliza Godot ni requiere instalar un motor.
+
+### Lo que ya incluye
+- Ciudad 3D procedural con cuadrícula de calles y manzanas.
+- Edificios de diferentes alturas y fachadas con ventanas.
+- Calles, marcas viales, aceras, farolas y parque central.
 - Personaje humano 3D provisional.
-- Movimiento en tercera persona, salto y carrera.
-- Cámara orbital con ratón.
-- Renderizador compatible con equipos modestos mediante Godot Compatibility.
+- Cámara en tercera persona y movimiento con animación básica.
+- Correr, saltar y controles táctiles para móviles.
+- Renderizado WebGL con ajustes orientados a dispositivos modestos.
 
-## Abrir el juego
-1. Instala Godot 4.7 o superior.
-2. Descarga o clona este repositorio.
-3. Abre la carpeta `godot/` desde el administrador de proyectos de Godot.
-4. Ejecuta el proyecto.
+## Cómo jugar
+Abre [Street Reign](https://sergiooficial.github.io/The-Grif/) desde un navegador compatible con WebGL.
 
-## Controles
-| Tecla | Acción |
+| Control | Acción |
 |---|---|
-| WASD / Flechas | Movimiento |
+| W A S D / Flechas | Mover |
 | Shift | Correr |
 | Espacio | Saltar |
-| Ratón | Cámara |
-| Esc | Liberar el cursor |
+| Ratón | Mirar alrededor |
+| Móvil | Joystick izquierdo y deslizar a la derecha |
+
+## Ejecutar localmente
+Abre el repositorio con un servidor estático local. Three.js se carga como módulo desde jsDelivr, por lo que se necesita conexión a Internet para descargar la biblioteca.
+
+## Tecnología
+- Three.js 0.160.0
+- JavaScript ES Modules
+- HTML5 / CSS3
+- WebGL
 
 ## Próximas etapas
-- Modelos urbanos y edificios más detallados.
+- Modelos de ciudad detallados y barrios con identidad propia.
 - Vehículos conducibles y tráfico.
 - Creador de personajes 3D con ropa y accesorios.
-- Misiones, comercios e interiores.
-- Multijugador por LAN.
+- Interiores, comercios y misiones.
+- Guardado de progreso y multijugador online/LAN.
 
-Consulta [godot/README.md](godot/README.md) para detalles técnicos y créditos.
+## Créditos
+Street Reign es un proyecto independiente. La ciudad y el personaje de esta primera versión se generan mediante geometría procedural. Three.js se distribuye bajo licencia MIT: https://github.com/mrdoob/three.js

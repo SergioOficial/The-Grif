@@ -4,34 +4,35 @@
 
 ### OPEN-WORLD 3D DRIVING & PARKING
 
-**Conduce, aparca y explora una ciudad abierta.**
+**Conduce, explora y aparca en una ciudad 3D desde tu Android.**
 
-[▶ JUGAR STREET REIGN](https://sergiooficial.github.io/The-Grif/) · [⬇ DESCARGAR APK ANDROID](https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk)
+[⬇ DESCARGAR STREET REIGN APK](https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk)
 
 </div>
 
 ---
 
-## El proyecto
+## Street Reign
 
-Street Reign está evolucionando hacia un simulador urbano 3D inspirado en juegos de conducción y estacionamiento de mundo abierto. Está construido para navegador con **HTML, CSS, JavaScript y Three.js**. No utiliza Godot.
+Street Reign es un juego Android de conducción urbana en tercera persona, creado sin Godot. La versión del juego se ejecuta dentro de una aplicación Android y sus recursos se empaquetan en el APK.
 
-## Base actual
-- Ciudad 3D procedural con calles, manzanas, edificios, parque y farolas.
-- Personaje humano 3D provisional y cámara en tercera persona.
-- Movimiento, correr, saltar y controles táctiles.
-- Botones de descarga directa del APK Android desde GitHub Releases.
-- Aplicación Android nativa contenedora del juego web mediante Android WebView.
-- Manifiesto y service worker para instalación y caché de la estructura web.
+## Contenido implementado en esta base
+- Ciudad 3D procedural con calles, edificios, parque y farolas.
+- Tres vehículos 3D construidos con geometría del juego: sedán, SUV y deportivo.
+- Conducción con aceleración, frenado, freno de mano, dirección y velocidad.
+- Cámara de seguimiento en tercera persona.
+- Controles táctiles grandes para jugar en horizontal.
+- Objetivo inicial de aparcamiento con zona marcada.
+- Motor Three.js incluido localmente dentro del APK; no se descarga al abrir el juego.
 
-## Descargar e instalar en Android
+## Android
+Descarga el APK desde el enlace superior, instala el archivo y abre Street Reign. La compilación se genera con GitHub Actions. El juego no necesita abrir una página web ni conectarse a Internet para cargar Three.js.
 
-[⬇ DESCARGAR STREET REIGN APK](https://github.com/SergioOficial/The-Grif/releases/download/android-latest/street-reign.apk)
+## Tecnologías
+- Android / Kotlin / WebView local
+- HTML, CSS y JavaScript
+- Three.js empaquetado como recurso local
+- GitHub Actions para compilar el APK
 
-Descarga el archivo `street-reign.apk` e instálalo en Android. Si el sistema lo solicita, permite la instalación desde esa fuente. La compilación se genera automáticamente con GitHub Actions al actualizar la rama `main`.
-
-La aplicación Android abre el juego dentro de su propia ventana y en horizontal; no te redirige a la página web. El juego utiliza Three.js desde jsDelivr, por lo que necesita conexión a Internet para cargar ese motor 3D.
-
-La versión web seguirá disponible aquí: [Jugar Street Reign](https://sergiooficial.github.io/The-Grif/).
-
-
+## Licencias
+Three.js se distribuye bajo licencia MIT. Se conserva el aviso de licencia del proyecto Three.js junto con la dependencia empaquetada.

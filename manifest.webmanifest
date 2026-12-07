@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Street Reign",
+  "short_name": "Street Reign",
+  "description": "Simulador urbano 3D de conducción y estacionamiento.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

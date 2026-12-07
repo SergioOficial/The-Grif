@@ -32,7 +32,7 @@ jobs:
 
       - name: Validate PWA manifest
         run: |
-          node -e "const m=require('./manifest.webmanifest'); if(!m.name || !m.start_url || !m.display || !m.icons?.length) process.exit(1); console.log('PWA manifest OK')"
+          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); if(!m.name || !m.start_url || !m.display || !m.icons?.length) process.exit(1); console.log('PWA manifest OK')"
 
       - name: Validate required app files and UI hooks
         run: |

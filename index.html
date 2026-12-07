@@ -6,7 +6,7 @@
 <title>Street Reign</title><link rel="stylesheet" href="./style.css">
 </head>
 <body><main id="game">
-<div id="loading"><div class="loader-mark">SR</div><strong>STREET REIGN</strong><span>Cargando vehículos y ciudad...</span></div>
+<div id="loading"><div class="loader-mark">SR</div><strong>STREET REIGN</strong><span>Cargando modelos 3D originales...</span></div>
 <header id="topbar"><div class="brand"><b>STREET</b><span>REIGN</span></div><div class="district">DOWNTOWN · DISTRITO 01</div><div class="speedbox"><strong id="speed">000</strong><small>KM/H</small></div></header>
 <section id="garage"><span>VEHÍCULO</span><div class="car-options"><button data-car="0" class="active">SEDÁN</button><button data-car="1">SUV</button><button data-car="2">DEPORTIVO</button></div><b id="car-name">SEDÁN</b></section>
 <div id="mission">OBJETIVO: APARCA EN LA ZONA VERDE</div>
@@ -14,4 +14,4 @@
 <div class="steering"><button id="left" aria-label="Girar izquierda">◀</button><button id="right" aria-label="Girar derecha">▶</button></div>
 <div class="pedals"><button id="handbrake">FRENO<br>MANO</button><button id="brake">FRENAR</button><button id="gas">ACELERAR</button></div>
 </section>
-</main><script type="module" src="./game.js"></script></body></html>
+</main><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module" src="./game.js"></script></body></html>
